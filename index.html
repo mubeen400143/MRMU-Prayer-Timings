@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prayer Times Web App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="gradient-text">Prayer Times</h1>
+            <p class="tagline">Accurate daily & monthly Salah timings with Hijri date</p>
+        </header>
+
+        <section class="status-bar">
+            <div class="clock-block">
+                <div id="date-time" class="date-time"></div>
+                <div id="hijri-date" class="hijri-date"></div>
+            </div>
+            <div class="next-prayer" id="next-prayer">
+                <div class="label">Next Prayer</div>
+                <div class="name" id="next-prayer-name">—</div>
+                <div class="countdown" id="countdown">--:--:--</div>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="row">
+                <label class="field">
+                    <span>Date</span>
+                    <input type="date" id="date-picker" />
+                </label>
+                <label class="field wide" style="position:relative;">
+                    <span>Location (City, Country)</span>
+                    <input type="text" id="city-search" placeholder="Search city e.g. Hyderabad" autocomplete="off" />
+                    <div id="city-results" class="city-results" role="listbox" aria-label="City search results"></div>
+                </label>
+            </div>
+            <div class="row">
+                <label class="field">
+                    <span>Method</span>
+                    <select id="calc-method">
+                        <option value="3">MWL – Muslim World League</option>
+                        <option value="2">ISNA – Islamic Society of North America</option>
+                        <option value="4">Umm Al-Qura – Saudi Arabia (90/120 min Isha)</option>
+                        <option value="5">Egyptian – General Authority of Survey</option>
+                        <option value="1">Karachi – Univ. of Islamic Sciences (PK)</option>
+                        <option value="12">Gulf – Gulf Region (MWL basis)</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Asr School</span>
+                    <select id="asr-school">
+                        <option value="1">Standard (Shafi'i/Maliki/Hanbali)</option>
+                        <option value="2">Hanafi (Shadow = 2×)</option>
+                    </select>
+                </label>
+                <div class="buttons">
+                    <button id="use-location" class="secondary">Use My Location</button>
+                    <button id="apply" class="primary">Apply</button>
+                </div>
+            </div>
+            <div id="location-display" class="location-display">Location: <em>Default (Makkah, Saudi Arabia)</em></div>
+            <div class="hint">Location, method & Asr school saved in your browser.</div>
+        </section>
+
+        <section class="layout-split">
+            <div class="calendar-panel">
+                <div class="calendar-header">
+                    <button id="prev-month" aria-label="Previous Month" class="nav-btn">◀</button>
+                    <div id="calendar-month-label"></div>
+                    <button id="next-month" aria-label="Next Month" class="nav-btn">▶</button>
+                </div>
+                <div id="calendar" class="calendar" aria-label="Prayer Times Calendar"></div>
+            </div>
+            <div class="times-panel">
+                <h2 class="panel-title">Selected Day Timings</h2>
+                <div id="prayer-times" class="prayer-times"></div>
+                <div id="extra-info" class="extra-info"></div>
+            </div>
+        </section>
+
+        <footer class="app-footer">Data by Aladhan API • <span id="timezone-label"></span></footer>
+    </div>
+
+    <div id="loading" class="loading hidden" aria-live="polite" aria-busy="true">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
